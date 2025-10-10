@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Custom Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        input[type="text"] {
+            width: 60%;
+            max-width: 500px;
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 25px;
+            border: 2px solid #ccc;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            border-radius: 25px;
+            border: none;
+            background-color: #4285f4;
+            color: white;
+            cursor: pointer;
+        }
+
+        #nameInput {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="title">Welcome to Your Search</h1>
+
+    <!-- Section to set the custom name -->
+    <div id="nameSection">
+        <input type="text" id="nameInput" placeholder="Enter your search engine name...">
+        <button onclick="saveName()">Set Name</button>
+    </div>
+
+    <!-- Search form -->
+    <form action="https://www.google.com/search" method="get">
+        <input type="text" name="q" placeholder="Search...">
+        <button type="submit">Search</button>
+    </form>
+
+    <script>
+    // Load saved name
+    const savedName = localStorage.getItem("engineName");
+    const title = document.getElementById("title");
+    const nameInput = document.getElementById("nameInput");
+    const nameSection = document.getElementById("nameSection");
+
+    if (savedName) {
+      title.textContent = savedName + " Search";
+      nameSection.style.display = "none"; // hide input once name is set
+    }
+
+    function saveName() {
+      const newName = nameInput.value.trim();
+      if (newName) {
+        localStorage.setItem("engineName", newName);
+        title.textContent = newName + " Search";
+        nameSection.style.display = "none";
+      }
+    }
+    </script>
+</body>
+</html>
